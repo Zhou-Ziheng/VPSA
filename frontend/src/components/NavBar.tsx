@@ -60,6 +60,14 @@ const NavBar = () => {
           <Link href="/resources">
             <Button color="inherit">Resources</Button>
           </Link>
+          {(!isLoggedin ||
+            (isFetched && data?.me?.user.certificateLevel != 1)) && (
+            <Link href="/pocket-sage-quiz">
+              <Button variant="outlined" color="primary">
+                Get Certified
+              </Button>
+            </Link>
+          )}
           {isLoggedin ? (
             <>
               <Link href="/me">
@@ -99,6 +107,7 @@ const NavBar = () => {
                     href="/pocket-sage-quiz"
                     onClick={async () => {
                       popupState.close();
+                      router.push("/pocket-sage-quiz");
                     }}
                   >
                     <h6>Get Certified</h6>

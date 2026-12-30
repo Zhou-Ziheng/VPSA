@@ -117,10 +117,10 @@ const PocketSageQuiz = () => {
   });
 
   useEffect(() => {
-    if (!isLoggedin) {
+    if (!isFetching && !isLoggedin) {
       router.push("/login");
     }
-  }, [router, isLoggedin]);
+  }, [router, isFetching, isLoggedin]);
 
   const handleEnd = (result: { correct: number; total: number }) => {
     setFinished(true);
